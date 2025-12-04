@@ -1,3 +1,8 @@
+<?php
+require_once __DIR__ . '/config.php';
+$isLoggedIn = isLoggedIn();
+$user = getCurrentUser();
+?>
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -84,9 +89,18 @@
                     <a href="#services" class="text-gray-600 hover:text-greenstone-700 font-medium transition-colors">Services</a>
                     <a href="#about" class="text-gray-600 hover:text-greenstone-700 font-medium transition-colors">About Us</a>
                     <a href="#testimonials" class="text-gray-600 hover:text-greenstone-700 font-medium transition-colors">Testimonials</a>
-                    <a href="#contact" class="px-5 py-2.5 bg-greenstone-700 text-white font-medium rounded-full hover:bg-greenstone-800 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
-                        Get Started
-                    </a>
+                    <?php if ($isLoggedIn): ?>
+                        <a href="dashboard.php" class="px-5 py-2.5 bg-greenstone-700 text-white font-medium rounded-full hover:bg-greenstone-800 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                            Dashboard
+                        </a>
+                    <?php else: ?>
+                        <a href="auth.php" class="text-gray-600 hover:text-greenstone-700 font-medium transition-colors">
+                            Login
+                        </a>
+                        <a href="#contact" class="px-5 py-2.5 bg-greenstone-700 text-white font-medium rounded-full hover:bg-greenstone-800 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                            Get Started
+                        </a>
+                    <?php endif; ?>
                 </div>
 
                 <!-- Mobile Menu Button -->
@@ -106,8 +120,13 @@
                 <a href="#services" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-greenstone-700 hover:bg-greenstone-50 rounded-md">Services</a>
                 <a href="#about" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-greenstone-700 hover:bg-greenstone-50 rounded-md">About Us</a>
                 <a href="#testimonials" class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-greenstone-700 hover:bg-greenstone-50 rounded-md">Testimonials</a>
-                <div class="pt-4">
-                    <a href="#contact" class="block w-full text-center px-4 py-3 bg-greenstone-700 text-white font-medium rounded-lg hover:bg-greenstone-800">Get Started</a>
+                <div class="pt-4 space-y-2">
+                    <?php if ($isLoggedIn): ?>
+                        <a href="dashboard.php" class="block w-full text-center px-4 py-3 bg-greenstone-700 text-white font-medium rounded-lg hover:bg-greenstone-800">Dashboard</a>
+                    <?php else: ?>
+                        <a href="auth.php" class="block w-full text-center px-4 py-3 border border-greenstone-700 text-greenstone-700 font-medium rounded-lg hover:bg-greenstone-50">Login</a>
+                        <a href="#contact" class="block w-full text-center px-4 py-3 bg-greenstone-700 text-white font-medium rounded-lg hover:bg-greenstone-800">Get Started</a>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>

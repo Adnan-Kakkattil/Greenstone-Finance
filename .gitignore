@@ -1,1 +1,21 @@
-config/config.php
+# Root level gitignore
+
+# IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Greenstone Identity Service
+Greenstone.IdentityService/vendor/
+Greenstone.IdentityService/storage/logs/*
+!Greenstone.IdentityService/storage/logs/.gitkeep
+Greenstone.IdentityService/config/config.php
+
+# Greenstone Finance App
+Greenstone/config.php
+
