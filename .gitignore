@@ -18,4 +18,6 @@ Greenstone.IdentityService/config/config.php
 
 # Greenstone Finance App
 Greenstone/config.php
+GreenstoneAPP/config.php
+GreenstoneAPP
 
